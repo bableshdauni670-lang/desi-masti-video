@@ -1,0 +1,11 @@
+{
+  "name": "Desi Masti Video",
+  "short_name": "Desi Masti",
+  "id": "/desi-masti-video/",
+  "start_url": "/desi-masti-video/",
+  "scope": "/desi-masti-video/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "description": "Desi Masti Video short video and creator app"
+}
