@@ -1,0 +1,16 @@
+name: Android Prototype Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify project rules files
+        run: |
+          test -f README.md
+          test -f SECURITY.md
+          echo "Prototype metadata and security rules verified."
+          
