@@ -1,16 +1,48 @@
-name: Android Prototype Build
+name: Build Desi Masti AAB
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
-  prepare:
+  build-aab:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Verify project rules files
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Prepare web assets
         run: |
-          test -f README.md
-          test -f SECURITY.md
-          echo "Prototype metadata and security rules verified."
-          
+          mkdir -p www
+          cp index.html www/index.html
+          if [ -f manifest.json ]; then cp manifest.json www/manifest.json; fi
+
+      - name: Setup Capacitor & Android project
+        run: |
+          npm init -y
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Desi Masti Video" "com.desimasti.video" --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Android App Bundle (.aab)
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew bundleRelease
+
+      - name: Upload AAB file
+        uses: actions/upload-artifact@v4
+        with:
+          name: desi-masti-video-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
