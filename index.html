@@ -2,348 +2,294 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Desi Masti Video</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>देसी मस्ती वीडियो</title>
   <style>
-    :root {
-      --bg: #0b0b0b; --surface: #151515; --card: #1f1f1f;
-      --text: #f5f5f5; --muted: #b3b3b3; --grad: linear-gradient(135deg, #ff7b00, #ff0033); --border: #2c2c2c;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif; background: var(--bg); color: var(--text); }
-    .app-wrap { max-width: 600px; margin: 0 auto; min-height: 100vh; padding-bottom: 66px; }
-    header { position: sticky; top: 0; z-index: 20; background: #121212; border-bottom: 1px solid var(--border); padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; cursor: pointer; }
-    .logo-mini { width: 32px; height: 32px; border-radius: 8px; background: #1b1b1b; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
-    .header-right { display: flex; gap: 6px; align-items: center; }
-    select, input, button { font: inherit; }
-    #lang-select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 12px; max-width: 120px; }
-    .btn { border: none; border-radius: 9px; padding: 7px 11px; background: var(--grad); color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
-    .ghost { border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px; background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer; }
-    .pill-row { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: var(--surface); border-bottom: 1px solid var(--border); }
-    .chip { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .chip.active { background: #fff; color: #111; }
-    .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px 12px 0; }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 7px 4px; text-align: center; }
-    .stat span { display: block; font-size: 10px; color: var(--muted); }
-    .shorts-stage { position: relative; width: 100%; height: calc(100vh - 168px); min-height: 430px; background: #000; overflow: hidden; }
-    .shorts-stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .shorts-side-rail { position: absolute; right: 10px; bottom: 84px; display: flex; flex-direction: column; gap: 12px; z-index: 10; }
-    .rail-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(20,20,20,0.82); color: #fff; font-weight: 700; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
-    .rail-btn.primary { background: var(--grad); border: none; }
-    .rail-btn.active-state { outline: 2px solid #5ce69a; }
-    .shorts-meta { position: absolute; left: 12px; right: 70px; bottom: 18px; z-index: 10; text-shadow: 0 2px 8px #000; }
-    .shorts-meta strong { display: block; font-size: 15px; }
-    .comment-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #181818; border-top: 1px solid var(--border); border-radius: 16px 16px 0 0; padding: 12px; z-index: 25; max-height: 50vh; overflow-y: auto; }
-    .comment-row { display: flex; gap: 6px; margin-bottom: 8px; }
-    .comment-row input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin: 12px; }
-    .video-box, .photo-box { width: 100%; border-radius: 10px; max-height: 320px; object-fit: cover; background: #000; }
-    .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .field, select.field { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); margin-top: 8px; }
-    .msg { font-size: 12px; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
-    .locked { background: #3b1117; color: #ff8095; }
-    .active-badge { background: #103521; color: #5ce69a; }
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 600px; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 30; }
-    .bottom-nav button { border: none; background: none; color: var(--text); padding: 11px 4px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .hidden { display: none; }
+    *{box-sizing:border-box;font-family:system-ui,sans-serif}
+    body{margin:0;background:#fff;color:#0f0f0f;padding-bottom:78px}
+    .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e5e5;padding:8px 12px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+    .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}
+    .logo{width:30px;height:30px;border-radius:8px;background:#141414;color:#ff5722;display:flex;align-items:center;justify-content:center;font-size:14px}
+    select,input,button{border:1px solid #d4d4d4;background:#f2f2f2;color:#0f0f0f;border-radius:999px;padding:6px 9px;font-size:12px}
+    button{cursor:pointer;font-weight:700}
+    button.red{background:#ff0033;border-color:#ff0033;color:#fff}
+    button.on{background:#1b5e20;border-color:#1b5e20;color:#fff}
+    .search{margin-top:8px;display:flex;gap:6px;background:#f2f2f2;border-radius:999px;padding:2px 10px}
+    .search input{border:0;background:transparent;flex:1;padding:7px 4px;font-size:14px;outline:none}
+    .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid #e5e5e5}
+    .chip{border:0;background:#f2f2f2;border-radius:8px;padding:6px 12px;font-size:13px;white-space:nowrap}
+    .chip.on{background:#0f0f0f;color:#fff}
+    .hdr{padding:12px 12px 6px;font-weight:800;font-size:15px;display:flex;justify-content:space-between}
+    .muted{color:#606060;font-size:12px}
+    .shorts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 12px}
+    .short{border-radius:12px;background:linear-gradient(160deg,#2b120c,#121212);color:#fff;padding:12px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+    .short p{margin:0;font-size:13px;font-weight:700}
+    .mini button{padding:5px 7px;font-size:11px;background:rgba(255,255,255,.22);color:#fff;border:0;margin-right:3px;margin-top:4px}
+    .mini button.on{background:#ff0033}
+    .videos{padding:0 12px;display:flex;flex-direction:column;gap:14px}
+    .card{border-bottom:1px solid #e5e5e5;padding-bottom:12px}
+    .thumb{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#2b120c,#141414);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;overflow:hidden}
+    .thumb video,.thumb img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+    .meta{display:flex;gap:10px;padding-top:10px}
+    .av{width:36px;height:36px;border-radius:50%;background:#ff5722;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .panel{margin:12px;padding:14px;border:1px solid #e5e5e5;border-radius:12px;background:#f7f7f7}
+    .box{border-radius:10px;background:#fff;padding:9px 10px;font-size:14px;width:100%;margin-bottom:8px}
+    .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+    .mode-btn{border-radius:10px;padding:9px 6px;background:#fff;border:1px solid #ccc}
+    .mode-btn.on{background:#0f0f0f;color:#fff;border-color:#0f0f0f}
+    .rule{background:#fff8e6;border:1px solid #f0c36d;color:#5c3c00;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:8px;font-weight:600}
+    .hide{display:none}
+    .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:58px;background:#fff;border-top:1px solid #e5e5e5;display:grid;grid-template-columns:repeat(5,1fr)}
+    .nav button{border:0;border-radius:0;background:transparent;color:#606060;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+    .nav button.on{color:#0f0f0f;font-weight:800}
+    .dbg{margin:8px 12px;padding:6px 10px;border-radius:8px;background:#eef6ee;color:#1b5e20;font-size:12px;font-weight:700}
+    .dbg.err{background:#fdecea;color:#b71c1c}
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <header>
-      <div class="brand" data-tab="shorts">
-        <div class="logo-mini">
-          <svg viewBox="0 0 100 100" width="22" height="22">
-            <path d="M24 16 L84 50 L24 84 Z" fill="none" stroke="#ff3b1f" stroke-width="12" stroke-linejoin="round" />
-            <polygon points="42,35 66,50 42,65" fill="#ff9900" />
-          </svg>
-        </div>
-        <span>Desi Masti</span>
+  <header class="top">
+    <div class="row">
+      <div class="brand">
+        <div class="logo">▶</div>
+        <span id="brandTxt">देसी मस्ती वीडियो</span>
       </div>
-      <div class="header-right">
-        <select id="lang-select" aria-label="Language"></select>
-        <button type="button" class="btn" data-tab="live">LIVE</button>
-      </div>
-    </header>
-
-    <div class="pill-row">
-      <button type="button" class="chip active" data-tab="shorts">शॉर्ट्स</button>
-      <button type="button" class="chip" data-tab="home">होम / फ़ोटो</button>
-      <button type="button" class="chip" data-tab="upload">अपलोड</button>
-      <button type="button" class="chip" data-tab="live">लाइव (50+)</button>
-      <button type="button" class="chip" data-tab="wallet">वॉलेट</button>
-    </div>
-
-    <div class="stats-bar">
-      <div class="stat"><span>सब्सक्राइबर</span><strong id="stat-subs">0</strong></div>
-      <div class="stat"><span>वीडियो</span><strong id="stat-videos">0 / 5</strong></div>
-      <div class="stat"><span>बैलेंस</span><strong id="stat-bal">₹0</strong></div>
-      <div class="stat"><span>मोनेटाइजेशन</span><span id="mon-badge" class="badge locked">लॉक</span></div>
-    </div>
-
-    <section id="tab-shorts">
-      <div class="shorts-stage">
-        <video id="shorts-video" playsinline loop controls preload="metadata" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"></video>
-        <div class="shorts-side-rail">
-          <button type="button" class="rail-btn primary" id="rail-like-btn">❤<span id="rail-like">0</span></button>
-          <button type="button" class="rail-btn" id="rail-cmt-btn">💬<span id="rail-cmt">0</span></button>
-          <button type="button" class="rail-btn" id="rail-share-btn">↗<span>शेयर</span></button>
-          <button type="button" class="rail-btn" id="rail-sub-btn">+<span id="rail-sub-label">Sub</span></button>
-          <button type="button" class="rail-btn" data-tab="live">📡<span>LIVE</span></button>
-        </div>
-        <div class="shorts-meta">
-          <strong>@DesiMastiOfficial</strong>
-          <span id="shorts-caption">5–30s शॉर्ट्स • 1 ID = 1 Like</span>
-        </div>
-        <div id="comment-sheet" class="comment-sheet hidden">
-          <div class="comment-row">
-            <input id="sheet-cmt-input" type="text" placeholder="कमेंट लिखें..." />
-            <button type="button" class="btn" id="sheet-cmt-send">भेजें</button>
-            <button type="button" class="ghost" id="sheet-cmt-close">✕</button>
-          </div>
-          <ul id="sheet-cmt-list"></ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-home" class="hidden">
-      <div class="card">
-        <div class="msg" style="margin-top:0">लॉन्ग वीडियो फ़ीड (1–10 मिनट लिमिट)</div>
-        <video id="home-video" class="video-box" controls playsinline preload="metadata" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"></video>
-        <div class="actions">
-          <button type="button" class="btn" id="home-like-btn">लाइक (<span id="home-like">0</span>)</button>
-          <button type="button" class="ghost" id="home-sub-btn">सब्सक्राइब</button>
-        </div>
-      </div>
-      <div id="photo-feed"></div>
-    </section>
-
-    <section id="tab-upload" class="hidden">
-      <div class="card">
-        <h3>वीडियो अपलोड (5–30s शॉर्ट्स / 1–10m लॉन्ग)</h3>
-        <select id="vid-type" class="field">
-          <option value="short">शॉर्ट वीडियो (5–30 सेकंड)</option>
-          <option value="long">लॉन्ग वीडियो (60–600 सेकंड)</option>
+      <div class="row">
+        <select id="langSel" onchange="setLang(this.value)">
+          <option value="hi">हिन्दी</option>
+          <option value="en">English</option>
+          <option value="mr">मराठी</option>
+          <option value="raj">मारवाड़ी</option>
+          <option value="bn">বাংলা</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+          <option value="gu">ગુજરાતી</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="ml">മലയാളം</option>
+          <option value="pa">ਪੰਜਾਬੀ</option>
+          <option value="or">ଓଡ଼ିଆ</option>
+          <option value="as">অসমীয়া</option>
+          <option value="ur">اردو</option>
         </select>
-        <input id="vid-file" class="field" type="file" accept="video/*" />
-        <input id="vid-sec" class="field" type="number" min="1" placeholder="लंबाई (सेकंड में)" />
-        <input id="vid-views" class="field" type="number" min="0" placeholder="क्वालिफाइड व्यूज (100+)" />
-        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;"><input id="vid-orig" type="checkbox" /> मेरा मूल वीडियो है</label>
-        <div class="actions"><button type="button" class="btn" id="vid-upload-btn">अपलोड करें</button></div>
-        <div id="vid-msg" class="msg">समय सीमा से बाहर का वीडियो ब्लॉक होगा।</div>
+        <input id="uidInp" type="text" value="user_deshi_01" style="width:86px" oninput="draw()" />
       </div>
-      <div class="card">
-        <h3>फ़ोटो अपलोड</h3>
-        <input id="photo-file" class="field" type="file" accept="image/*" />
-        <input id="photo-caption" class="field" type="text" placeholder="कैप्शन लिखें..." />
-        <div class="actions"><button type="button" class="ghost" id="photo-upload-btn">फ़ोटो पोस्ट करें</button></div>
-      </div>
-    </section>
+    </div>
+    <div class="search">
+      <span>🔍</span>
+      <input id="qInp" type="search" placeholder="खोजें..." oninput="draw()" />
+      <button type="button" onclick="document.getElementById('qInp').value='';draw()" style="background:transparent;border:0">✕</button>
+    </div>
+  </header>
 
-    <section id="tab-live" class="hidden">
-      <div class="card">
-        <h3>लाइव (50 सब्सक्राइबर)</h3>
-        <p id="live-status" class="msg">50 सब्सक्राइबर होने पर लाइव खुलेगा।</p>
-        <div class="actions">
-          <button type="button" class="ghost" id="demo-sub-btn">डेमो +10 Sub</button>
-          <button type="button" class="btn" id="live-btn" disabled>लाइव शुरू करें</button>
-        </div>
-        <div id="live-box" class="msg hidden">लाइव चालू (डेमो)।</div>
-      </div>
-    </section>
+  <div class="dbg" id="dbg">रेडी</div>
 
-    <section id="tab-wallet" class="hidden">
-      <div class="card">
-        <h3>वॉलेट (सीधे ₹, न्यूनतम ₹1,000)</h3>
-        <input id="payout-in" class="field" type="text" placeholder="बैंक अकाउंट या UPI ID" />
-        <div class="actions">
-          <button type="button" class="btn" id="save-payout-btn">सेव (XX)</button>
-          <button type="button" class="ghost" id="withdraw-btn">₹1,000+ निकासी</button>
-        </div>
-        <div id="payout-masked" class="msg">सेव्ड: कोई नहीं</div>
-        <div id="wallet-msg" class="msg">5 वीडियो × 100 व्यूज पर मोनेटाइजेशन।</div>
-      </div>
-    </section>
-
-    <nav class="bottom-nav">
-      <button type="button" data-tab="shorts">शॉर्ट्स</button>
-      <button type="button" data-tab="home">होम</button>
-      <button type="button" data-tab="upload">अपलोड</button>
-      <button type="button" data-tab="wallet">वॉलेट</button>
-    </nav>
+  <div class="chips">
+    <button type="button" class="chip on" id="c_all" onclick="setCat('all')">All</button>
+    <button type="button" class="chip" id="c_comedy" onclick="setCat('comedy')">देसी कॉमेडी</button>
+    <button type="button" class="chip" id="c_farming" onclick="setCat('farming')">किसान नुस्खा</button>
+    <button type="button" class="chip" id="c_riddles" onclick="setCat('riddles')">पहेलियाँ</button>
   </div>
 
+  <section class="panel hide" id="uploadSec">
+    <h3 id="upTitle" style="margin:0 0 8px">नया पोस्ट जोड़ें</h3>
+    <div class="modes">
+      <button type="button" class="mode-btn on" id="m_long" onclick="setMode('long')">🎬 Long</button>
+      <button type="button" class="mode-btn" id="m_short" onclick="setMode('short')">⚡ Short</button>
+      <button type="button" class="mode-btn" id="m_photo" onclick="setMode('photo')">🖼 Photo</button>
+    </div>
+    <div class="rule" id="ruleBox">Long: 1:00 से 10:00 तक | Short: 0:03 से 0:30 तक | Photo: केवल फ़ोटो</div>
+    <input class="box" id="vTitle" type="text" placeholder="शीर्षक लिखें" />
+    <input class="box" id="vFile" type="file" accept="video/*" onchange="onFilePick(this)" />
+    <div id="prevBox" class="muted" style="margin-bottom:8px">कोई फ़ाइल नहीं चुनी</div>
+    <input class="box" id="vDur" type="text" value="1:15" placeholder="लंबाई (MM:SS)" />
+    <select class="box" id="vCat">
+      <option value="comedy">देसी कॉमेडी</option>
+      <option value="farming">किसान नुस्खा</option>
+      <option value="riddles">पहेलियाँ</option>
+    </select>
+    <button type="button" class="red" id="addBtn" onclick="addVid()" style="border-radius:10px;padding:9px 14px">अपलोड करें</button>
+  </section>
+
+  <section id="feedSec">
+    <div class="hdr"><span id="shHdr">⚡ Shorts (3s - 30s)</span><span class="muted" id="coinHdr">No Coin System</span></div>
+    <div class="shorts" id="shortsBox"></div>
+    <div class="hdr"><span id="vidHdr">🎬 Videos (1m - 10m) & Photos</span><span class="muted" id="eligHdr"></span></div>
+    <div class="videos" id="videosBox"></div>
+  </section>
+
+  <section class="panel hide" id="earnSec">
+    <h3 id="earnTitle" style="margin:0 0 6px">क्रिएटर मॉनेटाइजेशन</h3>
+    <p class="muted" id="earnDesc" style="margin:0 0 10px">कम से कम 5 वीडियो और हर वीडियो पर 100 Qualified Views (प्रति ID 1 View).</p>
+    <div id="statsBox"></div>
+  </section>
+
+  <section class="panel hide" id="paySec">
+    <h3 id="payTitle" style="margin:0 0 8px">बैंक / UPI पेआउट (Masked)</h3>
+    <input class="box" id="bankInp" type="text" placeholder="बैंक खाता नंबर" />
+    <input class="box" id="upiInp" type="text" placeholder="UPI ID" />
+    <button type="button" id="savePayBtn" onclick="savePay()" style="border-radius:10px;padding:9px 14px">सेव करें</button>
+    <p class="muted" id="payOut"></p>
+  </section>
+
+  <nav class="nav">
+    <button type="button" class="on" id="t_home" onclick="setTab('home')"><span>🏠</span><span id="nHome">Home</span></button>
+    <button type="button" id="t_shorts" onclick="setTab('shorts')"><span>⚡</span><span id="nShorts">Shorts</span></button>
+    <button type="button" id="t_upload" onclick="setTab('upload')"><span style="font-size:20px;line-height:1">+</span></button>
+    <button type="button" id="t_earn" onclick="setTab('earn')"><span>💰</span><span id="nEarn">Earn</span></button>
+    <button type="button" id="t_pay" onclick="setTab('pay')"><span>🏦</span><span id="nPay">Payout</span></button>
+  </nav>
+
   <script>
-    (function () {
-      const LANGS = [["hi","हिन्दी"],["en","English"],["mr","मराठी"],["mwr","राजस्थानी"],["ta","தமிழ்"],["te","తెలుగు"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"],["bn","বাংলা"],["gu","ગુજરાતી"],["pa","ਪੰਜਾਬੀ"],["or","ଓଡ଼ିଆ"],["as","অসমীয়া"],["mai","मैथिली"],["kok","कोंकणी"],["doi","डोगरी"],["mni","मणिपुरी"],["brx","बोडो"],["sat","संथाली"],["sa","संस्कृत"],["ks","कश्मीरी"],["sd","सिंधी"]];
-      const sel = document.getElementById("lang-select");
-      LANGS.forEach(([c, l]) => { const o = document.createElement("option"); o.value = c; o.textContent = l; sel.appendChild(o); });
+    var lang = "hi", tab = "home", cat = "all", mode = "long", bank = "", upi = "";
+    var pickedUrl = "", pickedKind = "none", pickedSec = 0;
+    var vids = [
+      {id:"v1",kind:"short",title:"झाझड़ री देसी कॉमेडी",creator:"Jhajhar ki jhankar",cat:"comedy",dur:"0:12",url:"",likes:[],subs:[],qvs:[]},
+      {id:"v2",kind:"short",title:"बीज संभाल नुस्खा",creator:"Sushila Saini 421",cat:"farming",dur:"0:24",url:"",likes:[],subs:[],qvs:[]},
+      {id:"v3",kind:"long",title:"सरपंच चुनाव व्यंग्य",creator:"Jhajhar ki jhankar",cat:"comedy",dur:"2:15",url:"",likes:[],subs:[],qvs:[]},
+      {id:"v4",kind:"photo",title:"झाझड़ खेत फोटो",creator:"Sushila Saini 421",cat:"farming",dur:"Photo",url:"",likes:[],subs:[],qvs:[]}
+    ];
 
-      const sessionUserId = "id_" + Math.random().toString(36).slice(2, 10);
-      const likedShortsById = new Set();
-      const likedHomeById = new Set();
-      const subbedCreatorsById = new Set();
+    var TXT = {
+      hi:["देसी मस्ती वीडियो","खोजें...","होम","शॉर्ट्स","कमाई","पेआउट","लाइक","सब्सक्राइब","कोई कॉइन नहीं","नया पोस्ट जोड़ें","अपलोड करें","क्रिएटर मॉनेटाइजेशन","बैंक / UPI पेआउट","सेव करें"],
+      en:["Desi Masti Video","Search...","Home","Shorts","Earn","Payout","Like","Sub","No Coin System","Add Post","Upload","Creator Monetization","Bank / UPI Payout","Save"],
+      mr:["देसी मस्ती व्हिडिओ","शोधा...","होम","शॉर्ट्स","कमाई","पेआउट","लाईक","सबस्क्राईब","कॉइन नाही","नवीन पोस्ट","अपलोड","मोनेटायझेशन","बँक / UPI","जतन करा"],
+      raj:["देसी मस्ती वीडियो","खोजो...","होम","शॉर्ट्स","कमाई","पेआउट","लाइक","जुड़ो","कोई कॉइन कोनी","नवो पोस्ट","अपलोड","कमाई स्टेटस","बैंक / UPI","सेव करो"]
+    };
 
-      const state = { subs: 0, videos: [], balanceRs: 0, likesShorts: 0, likesHome: 0, comments: 0, maskedPayout: "" };
+    function uid(){ return (document.getElementById("uidInp").value || "guest").trim(); }
+    function mask(v){ if(!v) return "—"; if(v.indexOf("@")>-1){ var p=v.split("@"); return p[0].slice(0,2)+"***@"+p[1]; } return "*".repeat(Math.max(0,v.length-4))+v.slice(-4); }
+    function say(m, err){ var d=document.getElementById("dbg"); d.textContent=m; d.className=err?"dbg err":"dbg"; }
 
-      function switchTab(tab) {
-        ["shorts","home","upload","live","wallet"].forEach(t => {
-          const sec = document.getElementById("tab-" + t);
-          if (sec) sec.classList.toggle("hidden", t !== tab);
-        });
-        document.querySelectorAll(".chip[data-tab]").forEach(ch => ch.classList.toggle("active", ch.dataset.tab === tab));
+    function parseDur(str){
+      var p=String(str||"").trim().split(":");
+      if(p.length!==2) return -1;
+      var m=Number(p[0]), s=Number(p[1]);
+      if(isNaN(m)||isNaN(s)||m<0||s<0||s>=60) return -1;
+      return m*60+s;
+    }
+    function fmtDur(secVal){ var m=Math.floor(secVal/60), s=Math.round(secVal%60); if(s===60){m++;s=0;} return m+":"+(s<10?"0"+s:s); }
+    function checkRange(kind, secVal){
+      if(kind==="short" && (secVal<3||secVal>30)) return "Short: 0:03 से 0:30 के बीच रखें।";
+      if(kind==="long" && (secVal<60||secVal>600)) return "Long: 1:00 से 10:00 के बीच रखें।";
+      return "";
+    }
+
+    function setLang(c){ lang=TXT[c]?c:"hi"; document.documentElement.lang=lang; say("भाषा: "+lang,false); draw(); }
+    function setTab(t){ tab=t; say("टैब: "+t,false); draw(); }
+    function setCat(c){ cat=c; say("कैटेगरी: "+c,false); draw(); }
+
+    function setMode(m){
+      mode=m; pickedSec=0;
+      var inp=document.getElementById("vFile"), dur=document.getElementById("vDur"), rule=document.getElementById("ruleBox");
+      if(m==="photo"){ inp.accept="image/*"; dur.value="Photo"; dur.disabled=true; rule.textContent="Photo: केवल फ़ोटो पोस्ट होगी।"; }
+      else if(m==="short"){ inp.accept="video/*"; dur.value="0:15"; dur.disabled=false; rule.textContent="Short: 0:03 (3s) से 0:30 (30s) तक।"; }
+      else{ inp.accept="video/*"; dur.value="1:15"; dur.disabled=false; rule.textContent="Long: 1:00 (60s) से 10:00 (600s) तक।"; }
+      say("मोड: "+m,false); draw();
+    }
+
+    function onFilePick(inp){
+      var f=inp.files&&inp.files[0];
+      if(!f){ pickedUrl=""; pickedSec=0; document.getElementById("prevBox").textContent="कोई फ़ाइल नहीं चुनी"; return; }
+      pickedUrl=URL.createObjectURL(f);
+      if(f.type&&f.type.indexOf("image/")===0){ mode="photo"; setMode("photo"); document.getElementById("prevBox").textContent="फ़ोटो: "+f.name; return; }
+      var probe=document.createElement("video"); probe.preload="metadata"; probe.src=pickedUrl;
+      probe.onloadedmetadata=function(){
+        pickedSec=Math.round(probe.duration||0);
+        document.getElementById("vDur").value=fmtDur(pickedSec);
+        var err=checkRange(mode,pickedSec);
+        document.getElementById("prevBox").textContent=f.name+" ("+fmtDur(pickedSec)+")"+(err?" — "+err:"");
+        say(err||"फ़ाइल मान्य",!!err);
+      };
+    }
+
+    function act(id, field){
+      var u=uid();
+      for(var i=0;i<vids.length;i++) if(vids[i].id===id && vids[i][field].indexOf(u)===-1) vids[i][field].push(u);
+      say(field+" दर्ज",false); draw();
+    }
+
+    function addVid(){
+      var t=document.getElementById("vTitle").value.trim();
+      if(!t){ say("शीर्षक लिखें",true); return; }
+      var kind=(mode==="photo")?"photo":(mode==="short"?"short":"long"), durText="Photo";
+      if(kind!=="photo"){
+        var sVal=pickedSec>0?pickedSec:parseDur(document.getElementById("vDur").value);
+        if(sVal<0){ say("MM:SS लिखें",true); return; }
+        var err=checkRange(kind,sVal);
+        if(err){ say(err,true); return; }
+        durText=fmtDur(sVal);
       }
+      vids.unshift({id:"v_"+Date.now(),kind:kind,title:t,creator:"Jhajhar ki jhankar",cat:document.getElementById("vCat").value,dur:durText,url:pickedUrl,likes:[],subs:[],qvs:[]});
+      pickedUrl=""; pickedSec=0;
+      document.getElementById("vTitle").value=""; document.getElementById("vFile").value="";
+      document.getElementById("prevBox").textContent="कोई फ़ाइल नहीं चुनी";
+      tab=(kind==="short")?"shorts":"home";
+      say("अपलोड हो गया ("+durText+")",false); draw();
+    }
 
-      function keepPlay(id, fn) {
-        const v = document.getElementById(id);
-        const playing = v && !v.paused;
-        fn();
-        if (v && playing && v.paused) v.play().catch(() => {});
-      }
+    function savePay(){
+      bank=document.getElementById("bankInp").value.trim();
+      upi=document.getElementById("upiInp").value.trim();
+      say("पेआउट सेव",false); draw();
+    }
 
-      function toggleUniqueLike(idKey, setObj, deltaField) {
-        if (setObj.has(idKey)) {
-          setObj.delete(idKey);
-          state[deltaField] = Math.max(0, state[deltaField] - 1);
-        } else {
-          setObj.add(idKey);
-          state[deltaField] += 1;
+    function draw(){
+      var t=TXT[lang]||TXT.hi;
+      document.getElementById("brandTxt").textContent=t[0];
+      document.getElementById("qInp").placeholder=t[1];
+      document.getElementById("nHome").textContent=t[2];
+      document.getElementById("nShorts").textContent=t[3];
+      document.getElementById("nEarn").textContent=t[4];
+      document.getElementById("nPay").textContent=t[5];
+      document.getElementById("coinHdr").textContent=t[8];
+      document.getElementById("upTitle").textContent=t[9];
+      document.getElementById("addBtn").textContent=t[10];
+      document.getElementById("earnTitle").textContent=t[11];
+      document.getElementById("payTitle").textContent=t[12];
+      document.getElementById("savePayBtn").textContent=t[13];
+
+      var tabs=["home","shorts","upload","earn","pay"];
+      for(var i=0;i<tabs.length;i++) document.getElementById("t_"+tabs[i]).className=(tab===tabs[i])?"on":"";
+      var modes=["long","short","photo"];
+      for(var i=0;i<modes.length;i++) document.getElementById("m_"+modes[i]).className="mode-btn"+(mode===modes[i]?" on":"");
+      var cats=["all","comedy","farming","riddles"];
+      for(var i=0;i<cats.length;i++) document.getElementById("c_"+cats[i]).className="chip"+(cat===cats[i]?" on":"");
+
+      document.getElementById("uploadSec").className="panel"+(tab==="upload"?"":" hide");
+      document.getElementById("feedSec").className=(tab==="home"||tab==="shorts"||tab==="upload")?"":"hide";
+      document.getElementById("earnSec").className="panel"+(tab==="earn"?"":" hide");
+      document.getElementById("paySec").className="panel"+(tab==="pay"?"":" hide");
+
+      var q=(document.getElementById("qInp").value||"").toLowerCase().trim(), u=uid(), sOut="", vOut="", vidCount=0, qual=0;
+      for(var i=0;i<vids.length;i++){
+        var v=vids[i];
+        if(v.kind!=="photo"){ vidCount++; if(v.qvs.length>=100) qual++; }
+        if((cat!=="all"&&v.cat!==cat)||(q&&v.title.toLowerCase().indexOf(q)===-1)) continue;
+        var l=v.likes.indexOf(u)>-1?" on":"", s=v.subs.indexOf(u)>-1?" on":"", qv=v.qvs.indexOf(u)>-1?" on":"";
+        if(v.kind==="short"){
+          sOut+='<div class="short"><p>'+v.title+' ('+v.dur+')</p><div class="mini">'
+            +'<button type="button" class="'+l+'" onclick="act(\''+v.id+'\',\'likes\')">👍 '+v.likes.length+'</button>'
+            +'<button type="button" class="'+s+'" onclick="act(\''+v.id+'\',\'subs\')">'+(s?'✓':'+Sub')+'</button>'
+            +'<button type="button" class="'+qv+'" onclick="act(\''+v.id+'\',\'qvs\')">👁 '+v.qvs.length+'</button>'
+            +'</div></div>';
+        } else if(tab!=="shorts"){
+          var media=v.url?(v.kind==="photo"?'<img src="'+v.url+'" alt="" />':'<video controls src="'+v.url+'"></video>'):('<strong>'+v.title+'</strong><span class="muted" style="color:#ddd">'+v.dur+'</span>');
+          vOut+='<article class="card"><div class="thumb">'+media+'</div><div class="meta"><div class="av">'+v.creator.charAt(0)+'</div><div style="flex:1">'
+            +'<div style="font-weight:700">'+v.title+'</div><div class="muted">'+v.creator+' • '+v.dur+' • '+v.qvs.length+' Q-View</div>'
+            +'<div class="btns"><button type="button" class="'+l+'" onclick="act(\''+v.id+'\',\'likes\')">'+t[6]+' '+v.likes.length+'</button>'
+            +'<button type="button" class="'+s+'" onclick="act(\''+v.id+'\',\'subs\')">'+t[7]+' '+v.subs.length+'</button>'
+            +'<button type="button" class="'+qv+'" onclick="act(\''+v.id+'\',\'qvs\')">Q-View '+v.qvs.length+'/100</button>'
+            +'</div></div></div></article>';
         }
       }
-
-      function toggleUniqueSub(creatorId) {
-        const key = sessionUserId + ":" + creatorId;
-        if (subbedCreatorsById.has(key)) return;
-        subbedCreatorsById.add(key);
-        state.subs += 1;
-      }
-
-      function refresh() {
-        document.getElementById("stat-subs").textContent = state.subs;
-        document.getElementById("stat-videos").textContent = state.videos.length + " / 5";
-        document.getElementById("stat-bal").textContent = "₹" + state.balanceRs;
-        document.getElementById("rail-like").textContent = state.likesShorts;
-        document.getElementById("rail-cmt").textContent = state.comments;
-        document.getElementById("home-like").textContent = state.likesHome;
-
-        const hasLikedShort = likedShortsById.has(sessionUserId + ":short_1");
-        document.getElementById("rail-like-btn").classList.toggle("active-state", hasLikedShort);
-
-        const isSubbed = subbedCreatorsById.has(sessionUserId + ":creator_1");
-        document.getElementById("rail-sub-label").textContent = isSubbed ? "Done" : "Sub";
-        document.getElementById("home-sub-btn").textContent = isSubbed ? "सब्सक्राइब्ड" : "सब्सक्राइब";
-
-        const ok = state.videos.length >= 5 && state.videos.filter(v => v.views >= 100).length >= 5;
-        const b = document.getElementById("mon-badge");
-        b.textContent = ok ? "सक्रिय" : "लॉक";
-        b.className = "badge " + (ok ? "active-badge" : "locked");
-
-        const canLive = state.subs >= 50;
-        document.getElementById("live-btn").disabled = !canLive;
-        document.getElementById("live-status").textContent = canLive
-          ? "तैयार (" + state.subs + " Sub) — लाइव शुरू करें।"
-          : "अभी " + state.subs + " Sub हैं। 50 पर लाइव खुलेगा।";
-      }
-
-      document.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => switchTab(el.dataset.tab)));
-      sel.addEventListener("change", () => {
-        document.getElementById("shorts-caption").textContent = sel.value === "en"
-          ? "5–30s Shorts • 1 ID = 1 Like"
-          : "5–30s शॉर्ट्स • 1 ID = 1 Like";
-      });
-      document.getElementById("rail-like-btn").addEventListener("click", () => keepPlay("shorts-video", () => {
-        toggleUniqueLike(sessionUserId + ":short_1", likedShortsById, "likesShorts");
-        refresh();
-      }));
-      document.getElementById("rail-sub-btn").addEventListener("click", () => keepPlay("shorts-video", () => {
-        toggleUniqueSub("creator_1");
-        refresh();
-      }));
-      document.getElementById("rail-share-btn").addEventListener("click", () => {
-        if (navigator.share) navigator.share({ title: "Desi Masti Video", url: location.href }).catch(() => {});
-        else document.getElementById("shorts-caption").textContent = "लिंक: " + location.href;
-      });
-      document.getElementById("rail-cmt-btn").addEventListener("click", () => document.getElementById("comment-sheet").classList.toggle("hidden"));
-      document.getElementById("sheet-cmt-close").addEventListener("click", () => document.getElementById("comment-sheet").classList.add("hidden"));
-      document.getElementById("sheet-cmt-send").addEventListener("click", () => {
-        const inp = document.getElementById("sheet-cmt-input");
-        const txt = inp.value.trim();
-        if (!txt) return;
-        keepPlay("shorts-video", () => {
-          const li = document.createElement("li"); li.textContent = txt;
-          document.getElementById("sheet-cmt-list").prepend(li);
-          state.comments++; inp.value = ""; refresh();
-        });
-      });
-      document.getElementById("home-like-btn").addEventListener("click", () => keepPlay("home-video", () => {
-        toggleUniqueLike(sessionUserId + ":home_1", likedHomeById, "likesHome");
-        refresh();
-      }));
-      document.getElementById("home-sub-btn").addEventListener("click", () => keepPlay("home-video", () => {
-        toggleUniqueSub("creator_1");
-        refresh();
-      }));
-      document.getElementById("demo-sub-btn").addEventListener("click", () => { state.subs += 10; refresh(); });
-      document.getElementById("live-btn").addEventListener("click", () => document.getElementById("live-box").classList.remove("hidden"));
-
-      document.getElementById("vid-file").addEventListener("change", (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const u = URL.createObjectURL(f);
-        const tv = document.createElement("video");
-        tv.preload = "metadata";
-        tv.onloadedmetadata = () => { document.getElementById("vid-sec").value = Math.round(tv.duration); URL.revokeObjectURL(u); };
-        tv.src = u;
-      });
-
-      document.getElementById("vid-upload-btn").addEventListener("click", () => {
-        const type = document.getElementById("vid-type").value;
-        const sec = Number(document.getElementById("vid-sec").value || 0);
-        const views = Number(document.getElementById("vid-views").value || 0);
-        const orig = document.getElementById("vid-orig").checked;
-        const msg = document.getElementById("vid-msg");
-        if (!orig) { msg.textContent = "मूल वीडियो बॉक्स पर टिक करें।"; return; }
-        if (type === "short" && (sec < 5 || sec > 30)) { msg.textContent = "शॉर्ट्स 5–30 सेकंड के होने चाहिए।"; return; }
-        if (type === "long" && (sec < 60 || sec > 600)) { msg.textContent = "लॉन्ग वीडियो 60–600 सेकंड के होने चाहिए।"; return; }
-        state.videos.push({ type, sec, views });
-        if (views >= 100) state.balanceRs += 250;
-        refresh();
-        msg.textContent = "अपलोड हो गया (" + type + ", " + sec + "s)।";
-      });
-
-      document.getElementById("photo-upload-btn").addEventListener("click", () => {
-        const f = document.getElementById("photo-file").files && document.getElementById("photo-file").files[0];
-        const cap = document.getElementById("photo-caption").value.trim() || "फ़ोटो पोस्ट";
-        if (!f) { document.getElementById("photo-caption").placeholder = "पहले फ़ोटो चुनें!"; return; }
-        const u = URL.createObjectURL(f);
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = '<img class="photo-box" src="' + u + '" alt="Photo" /><div class="msg">' + cap + '</div>';
-        document.getElementById("photo-feed").prepend(card);
-        document.getElementById("photo-caption").value = "";
-        switchTab("home");
-      });
-
-      document.getElementById("save-payout-btn").addEventListener("click", () => {
-        const raw = document.getElementById("payout-in").value.trim();
-        if (!raw) return;
-        state.maskedPayout = "XX" + raw.slice(-4);
-        document.getElementById("payout-in").value = "";
-        document.getElementById("payout-masked").textContent = "सेव्ड: " + state.maskedPayout;
-      });
-
-      document.getElementById("withdraw-btn").addEventListener("click", () => {
-        const wm = document.getElementById("wallet-msg");
-        if (!state.maskedPayout) { wm.textContent = "पहले बैंक/UPI सेव करें।"; return; }
-        if (state.balanceRs < 1000) { wm.textContent = "कम से कम ₹1,000 चाहिए। अभी ₹" + state.balanceRs + " हैं।"; return; }
-        state.balanceRs -= 1000; refresh();
-        wm.textContent = "₹1,000 निकासी अनुरोध दर्ज (" + state.maskedPayout + ")।";
-      });
-
-      refresh();
-    })();
+      document.getElementById("shortsBox").innerHTML=sOut;
+      document.getElementById("videosBox").innerHTML=vOut;
+      document.getElementById("eligHdr").textContent=vidCount+"/5 • "+qual+" Qualified";
+      document.getElementById("statsBox").innerHTML="Videos: "+vidCount+"/5 | 100+ Q-Views: "+qual+"/"+vidCount;
+      document.getElementById("payOut").textContent="Bank: "+mask(bank)+" | UPI: "+mask(upi);
+    }
+    draw();
   </script>
 </body>
 </html>
