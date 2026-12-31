@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>देसी मस्ती वीडियो</title>
   <style>
-    *{box-sizing:border-box;font-family:system-ui,sans-serif}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
     body{margin:0;background:#fff;color:#0f0f0f;padding-bottom:78px}
     .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e5e5;padding:8px 12px}
     .row{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -23,8 +23,10 @@
     .hdr{padding:12px 12px 6px;font-weight:800;font-size:15px;display:flex;justify-content:space-between}
     .muted{color:#606060;font-size:12px}
     .shorts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 12px}
-    .short{border-radius:12px;background:linear-gradient(160deg,#2b120c,#121212);color:#fff;padding:12px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
-    .short p{margin:0;font-size:13px;font-weight:700}
+    .short{position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(160deg,#2b120c,#121212);color:#fff;padding:12px;min-height:175px;display:flex;flex-direction:column;justify-content:flex-end}
+    .short video{position:relative;z-index:1;width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#000}
+    .short-in{position:relative;z-index:2}
+    .short p{margin:0 0 4px;font-size:13px;font-weight:700}
     .mini button{padding:5px 7px;font-size:11px;background:rgba(255,255,255,.22);color:#fff;border:0;margin-right:3px;margin-top:4px}
     .mini button.on{background:#ff0033}
     .videos{padding:0 12px;display:flex;flex-direction:column;gap:14px}
@@ -56,7 +58,7 @@
         <span id="brandTxt">देसी मस्ती वीडियो</span>
       </div>
       <div class="row">
-        <select id="langSel" onchange="setLang(this.value)">
+        <select id="langSel">
           <option value="hi">हिन्दी</option>
           <option value="en">English</option>
           <option value="mr">मराठी</option>
@@ -70,37 +72,47 @@
           <option value="pa">ਪੰਜਾਬੀ</option>
           <option value="or">ଓଡ଼ିଆ</option>
           <option value="as">অসমীয়া</option>
+          <option value="mai">मैथिली</option>
+          <option value="sat">संथाली</option>
+          <option value="ks">कश्मीरी</option>
+          <option value="kok">कोंकणी</option>
+          <option value="doi">डोगरी</option>
+          <option value="mni">मणिपुरी</option>
+          <option value="ne">नेपाली</option>
+          <option value="sd">सिन्धी</option>
+          <option value="brx">बड़ो</option>
+          <option value="sa">संस्कृतम्</option>
           <option value="ur">اردو</option>
         </select>
-        <input id="uidInp" type="text" value="user_deshi_01" style="width:86px" oninput="draw()" />
+        <input id="uidInp" type="text" value="user_deshi_01" style="width:86px" />
       </div>
     </div>
     <div class="search">
       <span>🔍</span>
-      <input id="qInp" type="search" placeholder="खोजें..." oninput="draw()" />
-      <button type="button" onclick="document.getElementById('qInp').value='';draw()" style="background:transparent;border:0">✕</button>
+      <input id="qInp" type="search" placeholder="खोजें..." />
+      <button type="button" data-action="clear-q" style="background:transparent;border:0">✕</button>
     </div>
   </header>
 
   <div class="dbg" id="dbg">रेडी</div>
 
-  <div class="chips">
-    <button type="button" class="chip on" id="c_all" onclick="setCat('all')">All</button>
-    <button type="button" class="chip" id="c_comedy" onclick="setCat('comedy')">देसी कॉमेडी</button>
-    <button type="button" class="chip" id="c_farming" onclick="setCat('farming')">किसान नुस्खा</button>
-    <button type="button" class="chip" id="c_riddles" onclick="setCat('riddles')">पहेलियाँ</button>
+  <div class="chips" id="chipsBar">
+    <button type="button" class="chip on" data-cat="all">All</button>
+    <button type="button" class="chip" data-cat="comedy">देसी कॉमेडी</button>
+    <button type="button" class="chip" data-cat="farming">किसान नुस्खा</button>
+    <button type="button" class="chip" data-cat="riddles">पहेलियाँ</button>
   </div>
 
   <section class="panel hide" id="uploadSec">
     <h3 id="upTitle" style="margin:0 0 8px">नया पोस्ट जोड़ें</h3>
     <div class="modes">
-      <button type="button" class="mode-btn on" id="m_long" onclick="setMode('long')">🎬 Long</button>
-      <button type="button" class="mode-btn" id="m_short" onclick="setMode('short')">⚡ Short</button>
-      <button type="button" class="mode-btn" id="m_photo" onclick="setMode('photo')">🖼 Photo</button>
+      <button type="button" class="mode-btn on" data-mode="long">🎬 Long</button>
+      <button type="button" class="mode-btn" data-mode="short">⚡ Short</button>
+      <button type="button" class="mode-btn" data-mode="photo">🖼 Photo</button>
     </div>
     <div class="rule" id="ruleBox">Long: 1:00 से 10:00 तक | Short: 0:03 से 0:30 तक | Photo: केवल फ़ोटो</div>
     <input class="box" id="vTitle" type="text" placeholder="शीर्षक लिखें" />
-    <input class="box" id="vFile" type="file" accept="video/*" onchange="onFilePick(this)" />
+    <input class="box" id="vFile" type="file" accept="video/*" />
     <div id="prevBox" class="muted" style="margin-bottom:8px">कोई फ़ाइल नहीं चुनी</div>
     <input class="box" id="vDur" type="text" value="1:15" placeholder="लंबाई (MM:SS)" />
     <select class="box" id="vCat">
@@ -108,7 +120,7 @@
       <option value="farming">किसान नुस्खा</option>
       <option value="riddles">पहेलियाँ</option>
     </select>
-    <button type="button" class="red" id="addBtn" onclick="addVid()" style="border-radius:10px;padding:9px 14px">अपलोड करें</button>
+    <button type="button" class="red" id="addBtn" data-action="upload" style="border-radius:10px;padding:9px 14px">अपलोड करें</button>
   </section>
 
   <section id="feedSec">
@@ -128,21 +140,26 @@
     <h3 id="payTitle" style="margin:0 0 8px">बैंक / UPI पेआउट (Masked)</h3>
     <input class="box" id="bankInp" type="text" placeholder="बैंक खाता नंबर" />
     <input class="box" id="upiInp" type="text" placeholder="UPI ID" />
-    <button type="button" id="savePayBtn" onclick="savePay()" style="border-radius:10px;padding:9px 14px">सेव करें</button>
+    <button type="button" id="savePayBtn" data-action="save-pay" style="border-radius:10px;padding:9px 14px">सेव करें</button>
     <p class="muted" id="payOut"></p>
   </section>
 
-  <nav class="nav">
-    <button type="button" class="on" id="t_home" onclick="setTab('home')"><span>🏠</span><span id="nHome">Home</span></button>
-    <button type="button" id="t_shorts" onclick="setTab('shorts')"><span>⚡</span><span id="nShorts">Shorts</span></button>
-    <button type="button" id="t_upload" onclick="setTab('upload')"><span style="font-size:20px;line-height:1">+</span></button>
-    <button type="button" id="t_earn" onclick="setTab('earn')"><span>💰</span><span id="nEarn">Earn</span></button>
-    <button type="button" id="t_pay" onclick="setTab('pay')"><span>🏦</span><span id="nPay">Payout</span></button>
+  <nav class="nav" id="navBar">
+    <button type="button" class="on" data-tab="home"><span>🏠</span><span id="nHome">Home</span></button>
+    <button type="button" data-tab="shorts"><span>⚡</span><span id="nShorts">Shorts</span></button>
+    <button type="button" data-tab="upload"><span style="font-size:20px;line-height:1">+</span></button>
+    <button type="button" data-tab="earn"><span>💰</span><span id="nEarn">Earn</span></button>
+    <button type="button" data-tab="pay"><span>🏦</span><span id="nPay">Payout</span></button>
   </nav>
 
   <script>
+    window.addEventListener("error", function(ev){
+      var d = document.getElementById("dbg");
+      if(d){ d.textContent = "Error: " + (ev.message || "JS error"); d.className = "dbg err"; }
+    });
+
     var lang = "hi", tab = "home", cat = "all", mode = "long", bank = "", upi = "";
-    var pickedUrl = "", pickedKind = "none", pickedSec = 0;
+    var pickedUrl = "", pickedSec = 0;
     var vids = [
       {id:"v1",kind:"short",title:"झाझड़ री देसी कॉमेडी",creator:"Jhajhar ki jhankar",cat:"comedy",dur:"0:12",url:"",likes:[],subs:[],qvs:[]},
       {id:"v2",kind:"short",title:"बीज संभाल नुस्खा",creator:"Sushila Saini 421",cat:"farming",dur:"0:24",url:"",likes:[],subs:[],qvs:[]},
@@ -150,35 +167,47 @@
       {id:"v4",kind:"photo",title:"झाझड़ खेत फोटो",creator:"Sushila Saini 421",cat:"farming",dur:"Photo",url:"",likes:[],subs:[],qvs:[]}
     ];
 
+    var BASE = ["देसी मस्ती वीडियो","खोजें...","होम","शॉर्ट्स","कमाई","पेआउट","लाइक","सब्सक्राइब","कोई कॉइन नहीं","नया पोस्ट जोड़ें","अपलोड करें","क्रिएटर मॉनेटाइजेशन","बैंक / UPI पेआउट","सेव करें"];
     var TXT = {
-      hi:["देसी मस्ती वीडियो","खोजें...","होम","शॉर्ट्स","कमाई","पेआउट","लाइक","सब्सक्राइब","कोई कॉइन नहीं","नया पोस्ट जोड़ें","अपलोड करें","क्रिएटर मॉनेटाइजेशन","बैंक / UPI पेआउट","सेव करें"],
-      en:["Desi Masti Video","Search...","Home","Shorts","Earn","Payout","Like","Sub","No Coin System","Add Post","Upload","Creator Monetization","Bank / UPI Payout","Save"],
-      mr:["देसी मस्ती व्हिडिओ","शोधा...","होम","शॉर्ट्स","कमाई","पेआउट","लाईक","सबस्क्राईब","कॉइन नाही","नवीन पोस्ट","अपलोड","मोनेटायझेशन","बँक / UPI","जतन करा"],
-      raj:["देसी मस्ती वीडियो","खोजो...","होम","शॉर्ट्स","कमाई","पेआउट","लाइक","जुड़ो","कोई कॉइन कोनी","नवो पोस्ट","अपलोड","कमाई स्टेटस","बैंक / UPI","सेव करो"]
+      hi: BASE,
+      en: ["Desi Masti Video","Search...","Home","Shorts","Earn","Payout","Like","Sub","No Coin System","Add Post","Upload","Creator Monetization","Bank / UPI Payout","Save"],
+      mr: ["देसी मस्ती व्हिडिओ","शोधा...","होम","शॉर्ट्स","कमाई","पेआउट","लाईक","सबस्क्राईब","कॉइन नाही","नवीन पोस्ट","अपलोड","मोनेटायझेशन","बँक / UPI","जतन करा"],
+      raj: ["देसी मस्ती वीडियो","खोजो...","होम","शॉर्ट्स","कमाई","पेआउट","लाइक","जुड़ो","कोई कॉइन कोनी","नवो पोस्ट","अपलोड","कमाई स्टेटस","बैंक / UPI","सेव करो"],
+      bn: ["দেশি মাস্তি ভিডিও","খুঁজুন...","হোম","শর্টস","আয়","পেআউট","লাইক","সাবস্ক্রাইব","কয়েন নেই","নতুন পোস্ট","আপলোড","মনিটাইজেশন","ব্যাংক / UPI","সংরক্ষণ"],
+      ta: ["தேசி மஸ்தி வீடியோ","தேடு...","முகப்பு","ஷார்ட்ஸ்","வருமானம்","பணம்","லைக்","சப்ஸ்கிரைப்","நாணயம் இல்லை","புதிய பதிவு","பதிவேற்று","மானிட்டைசேஷன்","வங்கி / UPI","சேமி"],
+      te: ["దేశీ మస్తీ వీడియో","వెతకండి...","హోమ్","షార్ట్స్","ఆదాయం","చెల్లింపు","లైక్","సబ్‌స్క్రైబ్","కాయిన్ లేదు","కొత్త పోస్ట్","అప్‌లోడ్","మానిటైజేషన్","బ్యాంక్ / UPI","సేవ్"],
+      gu: ["દેશી મસ્તી વિડિયો","શોધો...","હોમ","શોર્ટ્સ","કમાણી","પેઆઉટ","લાઈક","સબ્સ્ક્રાઇબ","કોઈન નથી","નવી પોસ્ટ","અપલોડ","મોનેટાઇઝેશન","બેંક / UPI","સાચવો"],
+      kn: ["ದೇಸಿ ಮಸ್ತಿ ವಿಡಿಯೋ","ಹುಡುಕಿ...","ಹೋಮ್","ಶಾರ್ಟ್ಸ್","ಗಳಿಕೆ","ಪಾವತಿ","ಲೈಕ್","ಚಂದಾದಾರರಾಗಿ","ಕಾಯಿನ್ ಇಲ್ಲ","ಹೊಸ ಪೋಸ್ಟ್","ಅಪ್‌ಲೋಡ್","ಮಾನಿಟೈಸೇಶನ್","ಬ್ಯಾಂಕ್ / UPI","ಉಳಿಸಿ"],
+      ml: ["ദേശി മസ്തി വീഡിയോ","തിരയുക...","ഹോം","ഷോർട്സ്","വരുമാനം","പേഔട്ട്","ലൈക്ക്","സബ്സ്ക്രൈബ്","കോയിൻ ഇല്ല","പുതിയ പോസ്റ്റ്","അപ്‌ലോಡ್","മോണിറ്റൈസേഷൻ","ബാങ്ക് / UPI","സേവ്"],
+      pa: ["ਦੇਸੀ ਮਸਤੀ ਵੀਡੀਓ","ਖੋਜੋ...","ਹੋਮ","ਸ਼ਾਰਟਸ","ਕਮਾਈ","ਪੇਆਉਟ","ਲਾਈਕ","ਸਬਸਕ੍ਰਾਈਬ","ਕੋਈਨ ਨਹੀਂ","ਨਵੀਂ ਪੋਸਟ","ਅੱਪਲੋਡ","ਮੋਨੇਟਾਈਜ਼ੇਸ਼ਨ","ਬੈਂਕ / UPI","ਸੰਭਾਲੋ"],
+      or: ["ଦେଶୀ ମସ୍ତି ଭିଡିଓ","ଖୋଜନ୍ତୁ...","ହୋମ୍","ଶର୍ଟସ୍","ଆୟ","ପେଆଉଟ୍","ଲାଇକ୍","ସବସ୍କ୍ରାଇବ୍","କଏନ୍ ନାହିଁ","ନୂଆ ପୋଷ୍ଟ","ଅପଲୋଡ୍","ମନିଟାଇଜେସନ୍","ବ୍ୟାଙ୍କ / UPI","ସେଭ୍"],
+      as: ["দেশী মস্তি ভিডিঅ","সন্ধান...","হোম","শ্বৰ্টছ","আয়","পেআউট","লাইক","চাবস্ক্ৰাইব","কয়িন নাই","নতুন পষ্ট","আপলোড","মনিটাইজেচন","বেংক / UPI","সংৰক্ষণ"],
+      mai: ["देसी मस्ती वीडियो","खोजू...","होम","शॉर्ट्स","कमाई","पेआउट","लाइक","सब्सक्राइब","कॉइन नहि","नव पोस्ट","अपलोड","मोनेटाइजेशन","बैंक / UPI","सहेजू"],
+      sat: ["Desi Masti Video","Search...","Home","Shorts","Earn","Payout","Like","Sub","No Coin","Add Post","Upload","Monetization","Bank / UPI","Save"],
+      ks: ["Desi Masti Video","تلاش...","ہوم","شارٹس","کمائی","پے آؤٹ","لائیک","سبسکرائب","No Coin","نیا پوسٹ","اپ لوڈ","مانیٹائزیشن","بینک / UPI","محفوظ"],
+      kok: ["देसी मस्ती व्हिडिओ","सोदात...","होम","शॉर्ट्स","कमावप","पेआउट","लायक","सब्सक्रायब","कॉइन ना","नवी पोस्ट","अपलोड","मोनेटायझेशन","बँक / UPI","सांबाळा"],
+      doi: ["देसी मस्ती वीडियो","लब्भो...","होम","शॉर्ट्स","कमाई","पेआउट","लाइक","सब्सक्राइब","कोई कॉइन नेईं","नमां पोस्ट","अपलोड","मोनेटायजेशन","बैंक / UPI","सहेजो"],
+      mni: ["Desi Masti Video","Search...","Home","Shorts","Earn","Payout","Like","Sub","No Coin","Add Post","Upload","Monetization","Bank / UPI","Save"],
+      ne: ["देसी मस्ती भिडियो","खोज्नुहोस्...","होम","सर्ट्स","कमाइ","पेआउट","लाइक","सब्स्क्राइब","कइन छैन","नयाँ पोस्ट","अपलोड","मोनेटाइजेसन","बैंक / UPI","सेभ"],
+      sd: ["Desi Masti Video","ڳوليو...","ھوم","شارٽس","ڪمائي","پي آئوٽ","لائڪ","سبسڪرائب","No Coin","نئين پوسٽ","اپلوڊ","مونيٽائيزيشن","بئنڪ / UPI","محفوظ"],
+      brx: ["Desi Masti Video","Search...","Home","Shorts","Earn","Payout","Like","Sub","No Coin","Add Post","Upload","Monetization","Bank / UPI","Save"],
+      sa: ["देसी मस्ती वीडियो","अन्वेषणम्...","गृहम्","लघुचलचित्रम्","अर्जनम्","प्रदानम्","प्रशंसा","अनुसरणम्","नाणकम् नास्ति","नवीनम्","योजयतु","मुद्रीकरणम्","बैंक / UPI","रक्षतु"],
+      ur: ["دیسی مستی ویڈیو","تلاش...","ہوم","شارٹس","کمائی","پے آؤٹ","لائک","سبسکرائب","کوئی کوائن نہیں","نئی پوسٹ","اپ لوڈ","مانیٹائزیشن","بینک / UPI","محفوظ کریں"]
     };
 
-    function uid(){ return (document.getElementById("uidInp").value || "guest").trim(); }
+    function uid(){ var el=document.getElementById("uidInp"); return (el && el.value ? el.value : "guest").trim(); }
     function mask(v){ if(!v) return "—"; if(v.indexOf("@")>-1){ var p=v.split("@"); return p[0].slice(0,2)+"***@"+p[1]; } return "*".repeat(Math.max(0,v.length-4))+v.slice(-4); }
-    function say(m, err){ var d=document.getElementById("dbg"); d.textContent=m; d.className=err?"dbg err":"dbg"; }
-
-    function parseDur(str){
-      var p=String(str||"").trim().split(":");
-      if(p.length!==2) return -1;
-      var m=Number(p[0]), s=Number(p[1]);
-      if(isNaN(m)||isNaN(s)||m<0||s<0||s>=60) return -1;
-      return m*60+s;
-    }
+    function say(m, err){ var d=document.getElementById("dbg"); if(!d) return; d.textContent=m; d.className=err?"dbg err":"dbg"; }
+    function parseDur(str){ var p=String(str||"").trim().split(":"); if(p.length!==2) return -1; var m=Number(p[0]), s=Number(p[1]); if(isNaN(m)||isNaN(s)||m<0||s<0||s>=60) return -1; return m*60+s; }
     function fmtDur(secVal){ var m=Math.floor(secVal/60), s=Math.round(secVal%60); if(s===60){m++;s=0;} return m+":"+(s<10?"0"+s:s); }
     function checkRange(kind, secVal){
       if(kind==="short" && (secVal<3||secVal>30)) return "Short: 0:03 से 0:30 के बीच रखें।";
       if(kind==="long" && (secVal<60||secVal>600)) return "Long: 1:00 से 10:00 के बीच रखें।";
       return "";
     }
-
-    function setLang(c){ lang=TXT[c]?c:"hi"; document.documentElement.lang=lang; say("भाषा: "+lang,false); draw(); }
+    function setLang(c){ lang=TXT[c]?c:"hi"; document.documentElement.lang=lang; document.documentElement.dir=(lang==="ur"||lang==="ks"||lang==="sd")?"rtl":"ltr"; say("भाषा: "+lang,false); draw(); }
     function setTab(t){ tab=t; say("टैब: "+t,false); draw(); }
     function setCat(c){ cat=c; say("कैटेगरी: "+c,false); draw(); }
-
     function setMode(m){
       mode=m; pickedSec=0;
       var inp=document.getElementById("vFile"), dur=document.getElementById("vDur"), rule=document.getElementById("ruleBox");
@@ -187,7 +216,6 @@
       else{ inp.accept="video/*"; dur.value="1:15"; dur.disabled=false; rule.textContent="Long: 1:00 (60s) से 10:00 (600s) तक।"; }
       say("मोड: "+m,false); draw();
     }
-
     function onFilePick(inp){
       var f=inp.files&&inp.files[0];
       if(!f){ pickedUrl=""; pickedSec=0; document.getElementById("prevBox").textContent="कोई फ़ाइल नहीं चुनी"; return; }
@@ -202,13 +230,17 @@
         say(err||"फ़ाइल मान्य",!!err);
       };
     }
-
     function act(id, field){
       var u=uid();
       for(var i=0;i<vids.length;i++) if(vids[i].id===id && vids[i][field].indexOf(u)===-1) vids[i][field].push(u);
       say(field+" दर्ज",false); draw();
     }
-
+    function playVid(id){
+      var el=document.getElementById("vid_"+id);
+      if(!el){ say("डेमो कार्ड में फ़ाइल नहीं है",true); return; }
+      if(el.paused){ el.play().catch(function(){ say("प्ले करने के लिए वीडियो पर टैप करें",true); }); }
+      else { el.pause(); }
+    }
     function addVid(){
       var t=document.getElementById("vTitle").value.trim();
       if(!t){ say("शीर्षक लिखें",true); return; }
@@ -227,69 +259,22 @@
       tab=(kind==="short")?"shorts":"home";
       say("अपलोड हो गया ("+durText+")",false); draw();
     }
-
-    function savePay(){
-      bank=document.getElementById("bankInp").value.trim();
-      upi=document.getElementById("upiInp").value.trim();
-      say("पेआउट सेव",false); draw();
-    }
+    function savePay(){ bank=document.getElementById("bankInp").value.trim(); upi=document.getElementById("upiInp").value.trim(); say("पेआउट सेव",false); draw(); }
 
     function draw(){
-      var t=TXT[lang]||TXT.hi;
-      document.getElementById("brandTxt").textContent=t[0];
-      document.getElementById("qInp").placeholder=t[1];
-      document.getElementById("nHome").textContent=t[2];
-      document.getElementById("nShorts").textContent=t[3];
-      document.getElementById("nEarn").textContent=t[4];
-      document.getElementById("nPay").textContent=t[5];
-      document.getElementById("coinHdr").textContent=t[8];
-      document.getElementById("upTitle").textContent=t[9];
-      document.getElementById("addBtn").textContent=t[10];
-      document.getElementById("earnTitle").textContent=t[11];
-      document.getElementById("payTitle").textContent=t[12];
-      document.getElementById("savePayBtn").textContent=t[13];
+      var t=TXT[lang]||BASE;
+      document.getElementById("brandTxt").textContent=t[0]; document.getElementById("qInp").placeholder=t[1];
+      document.getElementById("nHome").textContent=t[2]; document.getElementById("nShorts").textContent=t[3];
+      document.getElementById("nEarn").textContent=t[4]; document.getElementById("nPay").textContent=t[5];
+      document.getElementById("coinHdr").textContent=t[8]; document.getElementById("upTitle").textContent=t[9];
+      document.getElementById("addBtn").textContent=t[10]; document.getElementById("earnTitle").textContent=t[11];
+      document.getElementById("payTitle").textContent=t[12]; document.getElementById("savePayBtn").textContent=t[13];
 
-      var tabs=["home","shorts","upload","earn","pay"];
-      for(var i=0;i<tabs.length;i++) document.getElementById("t_"+tabs[i]).className=(tab===tabs[i])?"on":"";
-      var modes=["long","short","photo"];
-      for(var i=0;i<modes.length;i++) document.getElementById("m_"+modes[i]).className="mode-btn"+(mode===modes[i]?" on":"");
-      var cats=["all","comedy","farming","riddles"];
-      for(var i=0;i<cats.length;i++) document.getElementById("c_"+cats[i]).className="chip"+(cat===cats[i]?" on":"");
+      var navBtns=document.querySelectorAll("#navBar button");
+      for(var i=0;i<navBtns.length;i++) navBtns[i].className=(navBtns[i].getAttribute("data-tab")===tab)?"on":"";
+      var modeBtns=document.querySelectorAll(".mode-btn");
+      for(var i=0;i<modeBtns.length;i++) modeBtns[i].className="mode-btn"+(modeBtns[i].getAttribute("data-mode")===mode?" on":"");
+      var catBtns=document.querySelectorAll("#chipsBar .chip");
+      for(var i=0;i<catBtns.length;i++) catBtns[i].className="chip"+(catBtns[i].getAttribute("data-cat")===cat?" on":"");
 
-      document.getElementById("uploadSec").className="panel"+(tab==="upload"?"":" hide");
-      document.getElementById("feedSec").className=(tab==="home"||tab==="shorts"||tab==="upload")?"":"hide";
-      document.getElementById("earnSec").className="panel"+(tab==="earn"?"":" hide");
-      document.getElementById("paySec").className="panel"+(tab==="pay"?"":" hide");
-
-      var q=(document.getElementById("qInp").value||"").toLowerCase().trim(), u=uid(), sOut="", vOut="", vidCount=0, qual=0;
-      for(var i=0;i<vids.length;i++){
-        var v=vids[i];
-        if(v.kind!=="photo"){ vidCount++; if(v.qvs.length>=100) qual++; }
-        if((cat!=="all"&&v.cat!==cat)||(q&&v.title.toLowerCase().indexOf(q)===-1)) continue;
-        var l=v.likes.indexOf(u)>-1?" on":"", s=v.subs.indexOf(u)>-1?" on":"", qv=v.qvs.indexOf(u)>-1?" on":"";
-        if(v.kind==="short"){
-          sOut+='<div class="short"><p>'+v.title+' ('+v.dur+')</p><div class="mini">'
-            +'<button type="button" class="'+l+'" onclick="act(\''+v.id+'\',\'likes\')">👍 '+v.likes.length+'</button>'
-            +'<button type="button" class="'+s+'" onclick="act(\''+v.id+'\',\'subs\')">'+(s?'✓':'+Sub')+'</button>'
-            +'<button type="button" class="'+qv+'" onclick="act(\''+v.id+'\',\'qvs\')">👁 '+v.qvs.length+'</button>'
-            +'</div></div>';
-        } else if(tab!=="shorts"){
-          var media=v.url?(v.kind==="photo"?'<img src="'+v.url+'" alt="" />':'<video controls src="'+v.url+'"></video>'):('<strong>'+v.title+'</strong><span class="muted" style="color:#ddd">'+v.dur+'</span>');
-          vOut+='<article class="card"><div class="thumb">'+media+'</div><div class="meta"><div class="av">'+v.creator.charAt(0)+'</div><div style="flex:1">'
-            +'<div style="font-weight:700">'+v.title+'</div><div class="muted">'+v.creator+' • '+v.dur+' • '+v.qvs.length+' Q-View</div>'
-            +'<div class="btns"><button type="button" class="'+l+'" onclick="act(\''+v.id+'\',\'likes\')">'+t[6]+' '+v.likes.length+'</button>'
-            +'<button type="button" class="'+s+'" onclick="act(\''+v.id+'\',\'subs\')">'+t[7]+' '+v.subs.length+'</button>'
-            +'<button type="button" class="'+qv+'" onclick="act(\''+v.id+'\',\'qvs\')">Q-View '+v.qvs.length+'/100</button>'
-            +'</div></div></div></article>';
-        }
-      }
-      document.getElementById("shortsBox").innerHTML=sOut;
-      document.getElementById("videosBox").innerHTML=vOut;
-      document.getElementById("eligHdr").textContent=vidCount+"/5 • "+qual+" Qualified";
-      document.getElementById("statsBox").innerHTML="Videos: "+vidCount+"/5 | 100+ Q-Views: "+qual+"/"+vidCount;
-      document.getElementById("payOut").textContent="Bank: "+mask(bank)+" | UPI: "+mask(upi);
-    }
-    draw();
-  </script>
-</body>
-</html>
+  
